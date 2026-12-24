@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>My Profile | NEXTGEN AI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(154,123,255,.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(93,157,255,.16), transparent 35%),
+        #080b18;
+      color: #f4f5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 620px;
+      padding: 40px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 25px;
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(25px);
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+      animation: appear .7s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      color: #bba8ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      width: 95px;
+      height: 95px;
+      margin: auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: bold;
+      background: linear-gradient(135deg,#9a7bff,#5d9dff);
+      box-shadow: 0 0 35px rgba(154,123,255,.35);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 29px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #9da5c1;
+      margin-top: 9px;
+      margin-bottom: 35px;
+    }
+
+    .details {
+      display: grid;
+      gap: 15px;
+    }
+
+    .detail {
+      padding: 18px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .detail span {
+      display: block;
+      color: #9da5c1;
+      font-size: 12px;
+      margin-bottom: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      color: #69e6a5;
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      margin-top: 28px;
+      padding: 14px;
+      border-radius: 13px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      background: linear-gradient(135deg,#9a7bff,#5d9dff);
+      transition: .3s;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(154,123,255,.3);
+    }
+
+    #error {
+      text-align: center;
+      color: #ff8c9b;
+      margin-top: 18px;
+    }
+
+    @media(max-width: 500px) {
+      .profile-card {
+        padding: 25px 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="profile-card">
+
+    <div class="brand">NEXTGEN AI</div>
+
+    <div class="avatar" id="avatar">N</div>
+
+    <h1 id="userName">Loading...</h1>
+
+    <p class="subtitle">Your Personal Account</p>
+
+    <div class="details">
+
+      <div class="detail">
+        <span>Full Name</span>
+        <strong id="profileName">Loading...</strong>
+      </div>
+
+<form id="editProfileForm" class="detail">
+  <span>Update Your Name</span>
+
+  <input
+    type="text"
+    id="newName"
+    placeholder="Enter your new name"
+    minlength="2"
+    maxlength="60"
+    required
+    style="width:100%; padding:13px; margin-top:10px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.08); color:white;"
+  >
+
+  <button type="submit" class="back-btn" style="width:100%; border:none; cursor:pointer;">
+    Save Changes
+  </button>
+
+  <p id="updateMessage"></p>
+</form>
+
+<form id="changePasswordForm" class="detail">
+  <span>CHANGE PASSWORD 🔐</span>
+
+  <input
+    type="password"
+    id="currentPassword"
+    placeholder="Enter current password"
+    required
+    style="width:100%; padding:13px; margin-top:12px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.08); color:white;"
+  >
+
+  <input
+    type="password"
+    id="newPassword"
+    placeholder="Enter new password (min 8 characters)"
+    minlength="8"
+    maxlength="72"
+    required
+    style="width:100%; padding:13px; margin-top:12px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.08); color:white;"
+  >
+
+  <button type="submit" class="back-btn" style="width:100%; border:none; cursor:pointer;">
+    Update Password
+  </button>
+
+  <p id="passwordMessage"></p>
+</form>
+
+
+
+      <div class="detail">
+        <span>Email Address</span>
+        <strong id="profileEmail">Loading...</strong>
+      </div>
+
+      <div class="detail">
+        <span>Account Created</span>
+        <strong id="createdAt">Loading...</strong>
+      </div>
+
+      <div class="detail">
+        <span>Security Status</span>
+        <strong class="status">● Account Protected</strong>
+      </div>
+
+    </div>
+
+    <p id="error"></p>
+
+    <a href="index.html" class="back-btn">← Back to NEXTGEN AI</a>
+
+  </main>
+
+  <script>
+    async function loadProfile() {
+      const token = localStorage.getItem("nextgenToken");
+      const error = document.getElementById("error");
+
+      if (!token) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/auth/profile", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          localStorage.removeItem("nextgenToken");
+          localStorage.removeItem("nextgenUser");
+          window.location.href = "login.html";
+          return;
+        }
+
+        const user = data.user;
+
+        document.getElementById("userName").textContent = user.name;
+        document.getElementById("profileName").textContent = user.name;
+        document.getElementById("profileEmail").textContent = user.email;
+        document.getElementById("avatar").textContent =
+          user.name.charAt(0).toUpperCase();
+
+        if (user.createdAt) {
+          document.getElementById("createdAt").textContent =
+            new Date(user.createdAt).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            });
+        } else {
+          document.getElementById("createdAt").textContent = "Not available";
+        }
+
+      } catch (err) {
+        error.textContent = "Unable to load profile. Please try again.";
+        console.error(err);
+      }
+    }
+
+document.getElementById("editProfileForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const newName = document.getElementById("newName").value.trim();
+  const message = document.getElementById("updateMessage");
+  const token = localStorage.getItem("nextgenToken");
+
+  try {
+    const response = await fetch("/api/auth/profile", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({ name: newName })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Update failed.");
+    }
+
+    document.getElementById("userName").textContent = data.user.name;
+    document.getElementById("profileName").textContent = data.user.name;
+    document.getElementById("avatar").textContent =
+      data.user.name.charAt(0).toUpperCase();
+
+    document.getElementById("newName").value = "";
+    localStorage.setItem("nextgenUser", JSON.stringify(data.user));
+
+    message.textContent = "Profile updated successfully!";
+    message.style.color = "#69e6a5";
+    document.getElementById("editProfileForm").style.display = "none";
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = "#ff8c9b";
+  }
+});
+
+/* CHANGE PASSWORD */
+
+document.getElementById("changePasswordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const currentPassword = document.getElementById("currentPassword").value;
+  const newPassword = document.getElementById("newPassword").value;
+  const message = document.getElementById("passwordMessage");
+  const token = localStorage.getItem("nextgenToken");
+
+  try {
+    const response = await fetch("/api/auth/change-password", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        currentPassword,
+        newPassword
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Password update failed.");
+    }
+
+    message.textContent = "Password changed successfully!";
+    message.style.color = "#69e6a5";
+
+    document.getElementById("changePasswordForm").reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+    message.style.color = "#ff8c9b";
+  }
+});
+
+    loadProfile();
+  </script>
+
+</body>
+</html>

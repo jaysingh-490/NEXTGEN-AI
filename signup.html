@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>Create Account | NEXTGEN AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      color: #f4f5ff;
+      background:
+        radial-gradient(circle at 15% 20%, #38236a55, transparent 35%),
+        radial-gradient(circle at 85% 80%, #164a8050, transparent 35%),
+        #080b18;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      animation: float 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb.one {
+      background: #8655ff;
+      top: -100px;
+      left: -80px;
+    }
+
+    .orb.two {
+      background: #258bff;
+      bottom: -100px;
+      right: -80px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      to { transform: translate(60px, 50px) scale(1.2); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      padding: 42px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 25px;
+      background: rgba(255,255,255,.055);
+      backdrop-filter: blur(25px);
+      box-shadow: 0 25px 80px #0008;
+      animation: appear .8s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .logo span {
+      color: #a58aff;
+    }
+
+    .symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-right: 8px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #9a7bff, #398bff);
+      box-shadow: 0 0 25px #8655ff66;
+    }
+
+    h1 {
+      font-size: 29px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #9da5c1;
+      text-align: center;
+      font-size: 13px;
+      margin-bottom: 30px;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 9px;
+      color: #d7d9ed;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      outline: none;
+      color: white;
+      background: rgba(255,255,255,.055);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    input:focus {
+      border-color: #9a7bff;
+      box-shadow: 0 0 0 3px #9a7bff22;
+    }
+
+    input::placeholder {
+      color: #777f9d;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(100deg, #8259f5, #438bff);
+      box-shadow: 0 8px 25px #7555ed44;
+      transition: .3s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px #7555ed77;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      min-height: 20px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 13px;
+      color: #ff9292;
+    }
+
+    .bottom {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 13px;
+      color: #9da5c1;
+    }
+
+    a {
+      color: #ad94ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover { color: #c5b5ff; }
+
+    .back {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #9da5c1;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 30px 23px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <main class="container">
+    <div class="logo">
+      <span class="symbol">✦</span>NEXTGEN<span>.AI</span>
+    </div>
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Start building your future with intelligent AI.</p>
+
+    <form id="signupForm">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Create a password" minlength="6" required>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" type="submit">
+        Create My Account →
+      </button>
+
+      <p class="message" id="message"></p>
+    </form>
+
+    <div class="bottom">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+
+    <a class="back" href="index.html">← Back to Home</a>
+  </main>
+
+  <script>
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      message.style.color = "#9da5c1";
+      message.textContent = "Creating your account...";
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("/api/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || data.error || "Signup failed.");
+        }
+
+        message.style.color = "#72e6ad";
+        message.textContent = "Account created successfully!";
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1200);
+
+      } catch (error) {
+        message.style.color = "#ff9292";
+        message.textContent = error.message || "Something went wrong.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
