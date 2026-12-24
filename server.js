@@ -516,6 +516,7 @@ res.json({
 
   } catch (error) {
     console.error("Gemini AI request failed:", error);
+    console.error("FULL GEMINI ERROR:", error.message);
 
     res.status(500).json({
       error: "Gemini AI could not process your request."
