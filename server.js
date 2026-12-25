@@ -118,13 +118,86 @@ function verifyToken(req, res, next) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.userId = decoded.userId;
     next();
-  } catch (error) {
+ } catch (error) {
+    console.error("JWT VERIFY ERROR:", error.message);
+
     return res.status(401).json({
       error: "Invalid or expired login session."
     });
   }
 }
 
+// LOGIN API
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!dbConnected) {
+      return res.status(503).json({
+        error: "Database is not connected. Please try again."
+      });
+    }
+
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
+      return res.status(400).json({
+        error: "Email and password are required."
+      });
+    }
+
+    if (!process.env.JWT_SECRET) {
+      return res.status(503).json({
+        error: "Login security is not configured."
+      });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    const user = await User.findOne({ email: cleanEmail });
+
+    if (!user) {
+      return res.status(401).json({
+        error: "Invalid email or password."
+      });
+    }
+
+    const passwordMatches = await bcrypt.compare(
+      password,
+      user.password
+    );
+
+    if (!passwordMatches) {
+      return res.status(401).json({
+        error: "Invalid email or password."
+      });
+    }
+
+    const token = createToken(user);
+
+    return res.json({
+      success: true,
+      message: "Login successful!",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        createdAt: user.createdAt
+      }
+    });
+
+  } catch (error) {
+    console.error("Login error:", error);
+
+    return res.status(500).json({
+      error: "Unable to login. Please try again."
+    });
+  }
+});
 
 // SIGNUP API
 app.post("/api/auth/signup", async (req, res) => {

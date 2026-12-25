@@ -318,6 +318,7 @@
         }
 
         localStorage.setItem("nextgenToken", data.token);
+        console.log("LOGIN TOKEN RECEIVED:", !!data.token);
 
         if (data.user) {
           localStorage.setItem("nextgenUser", JSON.stringify(data.user));
